@@ -1,0 +1,6 @@
+First Install Docker Desktop
+then pull the image through git pull keycloak
+the run docker through 
+docker run -p 8080:8080 -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=admin keycloak/keycloak start-dev
+
+https://chatgpt.com/share/688efd69-04e8-8004-a4a1-89eb201fffaa

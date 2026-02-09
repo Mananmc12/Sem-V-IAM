@@ -1,0 +1,14 @@
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY public ./public
+COPY src ./src
+EXPOSE 3000
+ENV HOST=0.0.0.0
+ENV DANGEROUSLY_DISABLE_HOST_CHECK=true
+ENV WDS_SOCKET_HOST=localhost
+ENV WDS_SOCKET_PORT=3001
+ENV WDS_SOCKET_PATH=/ws
+ENV DISABLE_ESLINT_PLUGIN=true
+CMD ["npm", "start"]

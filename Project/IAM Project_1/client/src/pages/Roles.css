@@ -1,0 +1,156 @@
+.roles-page {
+  max-width: 1400px;
+}
+
+.roles-page h2 {
+  margin-bottom: 30px;
+  color: #1e40af;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.roles-section,
+.user-roles-section {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.roles-section h3,
+.user-roles-section h3 {
+  margin-bottom: 20px;
+  color: #1e40af;
+}
+
+.roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 3px solid #3b82f6;
+}
+
+.role-icon {
+  font-size: 24px;
+  color: #3b82f6;
+}
+
+.role-info h4 {
+  color: #1e40af;
+  margin-bottom: 5px;
+}
+
+.role-info p {
+  color: #666;
+  font-size: 14px;
+}
+
+.user-selector {
+  margin-bottom: 25px;
+}
+
+.user-selector label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.user-selector select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.user-roles-management h4 {
+  margin-top: 20px;
+  margin-bottom: 15px;
+  color: #374151;
+}
+
+.user-roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.user-role-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.btn-remove:hover {
+  background: #fecaca;
+}
+
+.assign-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-assign {
+  background: #dbeafe;
+  color: #1e40af;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-assign:hover {
+  background: #bfdbfe;
+}
+
+.no-roles {
+  color: #999;
+  font-style: italic;
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

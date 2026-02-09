@@ -1,0 +1,17 @@
+{
+  "name": "scim-provisioning-server",
+  "version": "1.0.0",
+  "description": "SCIM 2.0 provisioning server for user lifecycle management",
+  "type": "module",
+  "main": "scim-server.js",
+  "scripts": {
+    "start": "node scim-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.3.1"
+  }
+}
+

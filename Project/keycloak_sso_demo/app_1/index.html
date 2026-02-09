@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App 1 - Keycloak SSO Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>App 1</h1>
+            </div>
+            <div class="header-info">
+                <span class="app-badge">Keycloak SSO Demo</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-card" id="welcomeCard">
+                <div class="card-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Welcome to App 1!</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">Demo User</h3>
+                        <p id="userEmail">demo@example.com</p>
+                    </div>
+                </div>
+
+                <div class="logout-section">
+                    <h3><i class="fas fa-sign-out-alt"></i> Logout Options</h3>
+                    <p>You are currently logged in. Choose your logout option:</p>
+                </div>
+
+                <div class="actions">
+                    <a href="/logout" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout from All Apps
+                    </a>
+                    <a href="http://localhost:3002/" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Go to App 2
+                    </a>
+                </div>
+
+                <div class="logout-info">
+                    <h4>Logout Information:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Your session will be terminated</li>
+                        <li><i class="fas fa-check"></i> You'll be logged out from both App 1 and App 2</li>
+                        <li><i class="fas fa-check"></i> You'll be redirected to Keycloak logout page</li>
+                        <li><i class="fas fa-check"></i> You'll return to the login page</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Login card hidden for screenshots -->
+            <div class="login-card" id="loginCard" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Authentication Required</h2>
+                </div>
+                <div class="login-content">
+                    <p>Please login with your Keycloak account to access App 1</p>
+                    <a href="/login" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login with Keycloak
+                    </a>
+                </div>
+                <div class="features">
+                    <h3>Features:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Secure OIDC Authentication</li>
+                        <li><i class="fas fa-check"></i> Single Sign-On (SSO)</li>
+                        <li><i class="fas fa-check"></i> Cross-app Navigation</li>
+                        <li><i class="fas fa-check"></i> PKCE Security</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Keycloak SSO Demo - App 1</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript removed for screenshots -->
+</body>
+
+</html>

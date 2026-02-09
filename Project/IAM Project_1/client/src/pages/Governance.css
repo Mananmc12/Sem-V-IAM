@@ -1,0 +1,130 @@
+.governance-page {
+  max-width: 1400px;
+}
+
+.governance-page h2 {
+  margin-bottom: 30px;
+  color: #1e40af;
+}
+
+.governance-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.overview-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+  font-size: 40px;
+  color: #3b82f6;
+}
+
+.card-content h3 {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.compliance-section {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.compliance-section h3 {
+  margin-bottom: 25px;
+  color: #1e40af;
+}
+
+.compliance-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.metric-card h4 {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.suspicious-activity h4 {
+  margin-top: 25px;
+  margin-bottom: 15px;
+  color: #dc2626;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-item.suspicious {
+  border-left-color: #dc2626;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-action {
+  font-weight: 600;
+  color: #dc2626;
+  margin-bottom: 5px;
+}
+
+.activity-user {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.activity-time {
+  color: #999;
+  font-size: 12px;
+}
+
+.activity-status.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #666;
+}
+

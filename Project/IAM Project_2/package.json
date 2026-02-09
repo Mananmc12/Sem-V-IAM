@@ -1,0 +1,25 @@
+{
+  "name": "sso-provisioning-project",
+  "version": "1.0.0",
+  "description": "Complete SSO implementation with OIDC, SAML, SCIM provisioning, and OAuth2 AS - Keycloak-free",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.js",
+    "start:oidc": "cd oidc-rp && node app.js",
+    "start:saml": "cd saml-sp && node app-saml.js",
+    "start:scim": "cd scim-server && node scim-server.js",
+    "start:oauth2": "cd oauth2-as && node oauth2-server.js",
+    "install:all": "npm install && cd oidc-rp && npm install && cd ../saml-sp && npm install && cd ../scim-server && npm install && cd ../oauth2-as && npm install"
+  },
+  "keywords": [
+    "sso",
+    "oidc",
+    "saml",
+    "scim",
+    "oauth2",
+    "provisioning"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

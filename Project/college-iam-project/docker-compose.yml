@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: college-iam-db
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - iam-network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0
+    container_name: college-keycloak
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak123
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    command: start-dev
+    networks:
+      - iam-network
+
+  backend:
+    build: ./backend
+    container_name: college-iam-backend
+    environment:
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: college-realm
+      KEYCLOAK_CLIENT_ID: iam-admin-client
+      KEYCLOAK_CLIENT_SECRET: zTXehVzTL1fMS2MJALuSJQ8Wh97XiRuA
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: college_iam
+      DB_USER: keycloak
+      DB_PASSWORD: keycloak123
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - keycloak
+      - postgres
+    networks:
+      - iam-network
+
+  frontend:
+    build: ./frontend
+    container_name: college-iam-frontend
+    environment:
+      REACT_APP_BACKEND_URL: http://localhost:3000
+      REACT_APP_KEYCLOAK_URL: http://localhost:8080
+      REACT_APP_KEYCLOAK_REALM: college-realm
+      REACT_APP_KEYCLOAK_CLIENT_ID: iam-frontend-client
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+    networks:
+      - iam-network
+
+volumes:
+  postgres_data:
+
+networks:
+  iam-network:
+    driver: bridge
